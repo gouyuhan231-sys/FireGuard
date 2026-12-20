@@ -2,8 +2,8 @@
  * Test 04 — HC-SR04 ultrasonic (escape route)   (Serial Monitor 115200)
  *
  * Wiring:  HC-SR04 VCC -> VU (5V from USB),  GND -> G,  TRIG -> D5
- *          ECHO -> 1k resistor -> D6,  and D6 -> 2k resistor -> G
- *          (or 10k / 20k: the divider turns the 5V echo into ~3.3V)
+ *          ECHO -> R -> D6,  and D6 -> R -> R -> G   (3 equal resistors)
+ *          (the 1 : 2 divider turns the 5V echo into ~3.3V)
  *
  * Expect: distance to the wall/table in cm; put a box in front of it and the
  * number should drop. Check with a ruler (+/- 1-2 cm is normal).

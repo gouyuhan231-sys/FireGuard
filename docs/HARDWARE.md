@@ -14,7 +14,7 @@
 | 6 | SG90 micro servo + horn | 1 | Opens a smoke-vent flap automatically |
 | 7 | Buzzer module MH-FMD (low-level trigger) | 1 | Audible alarm |
 | 8 | 5 mm LEDs (green, yellow) | 2 | Local status lights |
-| 9 | Resistors: 220 Ω ×2 (LEDs), 1 kΩ + 2 kΩ (or 10 kΩ + 20 kΩ) | 4 | LED current limiting; 5 V → 3.3 V divider for the HC-SR04 echo |
+| 9 | Resistors, ~2.5 kΩ (red-green-red), all the same value | 7 | 2 in parallel per LED (current limiting); 3 as a 1 : 2 divider for the HC-SR04 echo (5 V → 3.3 V) |
 | 10 | Mini breadboards, jumper wires, micro-USB cable | — | Prototyping and power |
 | — | Onboard FLASH button (GPIO0) | — | Silences the alarm for 60 s (no wiring needed) |
 
@@ -22,24 +22,26 @@
 
 | NodeMCU pin | GPIO | Connected to | Power for that part |
 |---|---|---|---|
-| **D0** | 16 | Green LED (+) through 220 Ω | — |
+| **D0** | 16 | Green LED (+) through 2 resistors in parallel | — |
 | **D1** | 5 | DHT22 data (`out`) | DHT22 `+` → **3V** |
 | **D2** | 4 | Servo signal (orange) | Servo red → **VU** (5 V) |
 | **D3** | 0 | Onboard FLASH button | — |
 | **D4** | 2 | Buzzer `I/O` | Buzzer VCC → **3V** |
 | **D5** | 14 | HC-SR04 `Trig` | HC-SR04 VCC → **VU** (5 V) |
-| **D6** | 12 | HC-SR04 `Echo` through 1 kΩ, plus 2 kΩ from D6 to GND | — |
+| **D6** | 12 | HC-SR04 `Echo` through one resistor; two more resistors in series from D6 to GND | — |
 | **D7** | 13 | PIR `OUT` | PIR VCC → **VU** (5 V) |
-| **D8** | 15 | Yellow LED (+) through 220 Ω | — |
+| **RX** | 3 | Yellow LED (+) through 2 resistors in parallel. Serial runs TX-only, so the Serial Monitor still works | — |
+| D8 | 15 | *Not used* — the D8 contact on our board was unreliable, so the yellow LED was moved to RX | — |
 | **A0** | ADC | Flame sensor `AO` | Flame VCC → **3V** |
 | **G** | — | All grounds (common GND bus) | — |
 
 ### Why these pins
 
-- **Boot-strapping pins.** On the ESP8266, GPIO0 (D3) and GPIO2 (D4) must be HIGH and GPIO15 (D8) LOW at power-on, otherwise the board does not boot. The pin plan respects this: D3 is the onboard button (pulled up), D4 drives the *low-level-trigger* buzzer whose idle state is HIGH, and D8 drives an LED to GND (pulled LOW).
+- **Boot-strapping pins.** On the ESP8266, GPIO0 (D3) and GPIO2 (D4) must be HIGH and GPIO15 (D8) LOW at power-on, otherwise the board does not boot. The pin plan respects this: D3 is the onboard button (pulled up), D4 drives the *low-level-trigger* buzzer whose idle state is HIGH, and D8 is left unconnected.
+- **RX as an output.** The ESP8266 has few free GPIOs. The firmware opens the serial port in TX-only mode (`Serial.begin(115200, SERIAL_8N1, SERIAL_TX_ONLY)`), which frees RX (GPIO3) for the yellow LED while the Serial Monitor keeps working. The LED may flicker during uploads; if an upload fails, unplug the RX wire for the upload.
 - **Single ADC.** The ESP8266 has one analog input (A0, 0–3.3 V on the NodeMCU). It is used for the flame sensor's analog output, which gives an intensity value instead of just on/off, and lets the threshold be tuned remotely from the cloud.
-- **Voltage levels.** ESP8266 GPIOs are 3.3 V. The HC-SR04 echo is a 5 V pulse, so it passes through a 1 kΩ / 2 kΩ divider (5 V × 2/3 ≈ 3.3 V). The flame sensor and buzzer are powered from 3.3 V so their outputs/inputs stay at 3.3 V levels. The PIR runs on 5 V but its output is 3.3 V.
-- **TX/RX left free** for USB programming and the Serial Monitor.
+- **Voltage levels.** ESP8266 GPIOs are 3.3 V. The HC-SR04 echo is a 5 V pulse, so it passes through a divider made of three equal resistors — R on top, 2R (two in series) to GND — giving 5 V × 2/3 ≈ 3.3 V. The flame sensor and buzzer are powered from 3.3 V so their outputs/inputs stay at 3.3 V levels. The PIR runs on 5 V but its output is 3.3 V.
+- **TX left free** for the Serial Monitor; USB programming still works with the LED on RX.
 
 ## 3. Sensor selection justification
 

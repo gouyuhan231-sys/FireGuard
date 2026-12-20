@@ -1,8 +1,9 @@
 /*
  * Test 01 — LEDs + buzzer   (board: NodeMCU 1.0 (ESP-12E Module), Serial Monitor 115200)
  *
- * Wiring:  green LED  D0 -> 220R -> LED long leg (+), short leg (-) -> G
- *          yellow LED D8 -> 220R -> LED long leg (+), short leg (-) -> G
+ * Wiring:  green LED  D0 -> resistor(s) -> LED long leg (+), short leg (-) -> G
+ *          yellow LED RX -> resistor(s) -> LED long leg (+), short leg (-) -> G
+ *          (RX = GPIO3; Serial runs TX-only so the Serial Monitor still works)
  *          buzzer     VCC -> 3V,  GND -> G,  I/O -> D4
  *
  * What you should see / hear, repeating:
@@ -13,14 +14,14 @@
  *   only MODE B beeps  -> keep  #define BUZZER_PASSIVE 1  in config.h
  *   MODE A beeps       -> set   #define BUZZER_PASSIVE 0  in config.h
  */
-const int LED_GREEN = D0, LED_YELLOW = D8, BUZZ = D4;
+const int LED_GREEN = D0, LED_YELLOW = 3 /* RX pin */, BUZZ = D4;
 
 void buzzOff() { noTone(BUZZ); digitalWrite(BUZZ, HIGH); }   // low-level trigger: HIGH = off
 
 void setup() {
   pinMode(BUZZ, OUTPUT);
   buzzOff();
-  Serial.begin(115200);
+  Serial.begin(115200, SERIAL_8N1, SERIAL_TX_ONLY);   // frees RX for the LED
   pinMode(LED_GREEN, OUTPUT);
   pinMode(LED_YELLOW, OUTPUT);
   Serial.println("\nTest 01: LEDs + buzzer");

@@ -170,7 +170,19 @@ void readFastSensors() {
   // escape route
   bool obstructed;
 #if EXIT_SENSOR_ULTRASONIC
-  rd.exitDistCm = readUltrasonicCm();
+  // The HC-SR04 occasionally misses an echo (angled or soft surfaces).
+  // Bridge up to 3 consecutive misses with the last good distance so that a
+  // single miss does not reset the "blocked" timer.
+  static float   lastGoodCm = -1;
+  static uint8_t misses = 0;
+  float cm = readUltrasonicCm();
+  if (cm < 0) {
+    if (++misses <= 3) cm = lastGoodCm;
+  } else {
+    misses = 0;
+    lastGoodCm = cm;
+  }
+  rd.exitDistCm = cm;
   obstructed = rd.exitDistCm > 0 && rd.exitDistCm < EXIT_CLEAR_DIST_CM;
 #else
   rd.exitDistCm = -1;
@@ -417,7 +429,8 @@ void maintainWifi() {
 void setup() {
   pinMode(PIN_BUZZER, OUTPUT);
   digitalWrite(PIN_BUZZER, HIGH);          // silence the low-trigger buzzer first
-  Serial.begin(115200);
+  // TX-only serial: the Serial Monitor still works, and RX (GPIO3) is free for the yellow LED
+  Serial.begin(115200, SERIAL_8N1, SERIAL_TX_ONLY);
   delay(200);
   Serial.println("\n\n=== FireGuard Node (ESP8266) ===");
   bootMs = millis();

@@ -37,7 +37,8 @@
 #define PIN_US_TRIG      D5    // GPIO14  HC-SR04 TRIG
 #define PIN_EXIT_IN      D6    // GPIO12  HC-SR04 ECHO (via divider) or IR module OUT
 #define PIN_PIR          D7    // GPIO13  PIR OUT
-#define PIN_LED_YELLOW   D8    // GPIO15  must be LOW at boot -> LED to GND is OK
+#define PIN_LED_YELLOW   3     // RX pin (GPIO3). Serial runs TX-only so RX is free.
+                               // (D8/GPIO15 was used first; moved after a faulty D8 contact)
 #define PIN_FLAME        A0    // flame sensor AO (sensor powered from 3V3)
 
 // ---------------- Default thresholds (overwritten by the cloud config) ----------------

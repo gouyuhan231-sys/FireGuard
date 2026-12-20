@@ -5,7 +5,7 @@ Supporting **UN SDG 11: Sustainable Cities and Communities** (target 11.1 safe h
 
 | | |
 |---|---|
-| Live dashboard | _LIVE_DASHBOARD_URL_ |
+| Live dashboard | https://fireguard-dashboard.onrender.com |
 | Demo video | _YOUTUBE_URL_ |
 | Hardware | LoLin NodeMCU V3 (ESP8266) + DHT22, IR flame sensor, HC-SR04, PIR, SG90 servo, buzzer, LEDs |
 | Cloud | Supabase (PostgreSQL, REST API, Realtime) — region ap-southeast-1 (Singapore) |
@@ -26,14 +26,14 @@ Fires in dense urban housing — flats, shop-houses, student hostels — turn de
 
 ### Risk levels
 
-| Level | Rule (device *and* cloud) | Local response |
+| Level | Rule (device *and* cloud; default thresholds shown) | Local response |
 |---|---|---|
 | 0 NORMAL | nothing abnormal | green LED, vent closed |
 | 1 WARNING | temperature ≥ 40 °C, **or** rising ≥ 5 °C/min, **or** escape route blocked ≥ 10 s | yellow LED, short chirp every 3 s |
 | 2 DANGER | flame **or** temperature ≥ 55 °C | yellow LED blinking, beeping, **vent opens** |
 | 3 FIRE | flame **and** (high or fast-rising temperature) | yellow LED fast blink, two-tone siren, vent open |
 
-All thresholds are stored in the cloud (`device_config`) and editable from the dashboard. Levels rise immediately but fall only after the condition has been clear for a few seconds (no flicker).
+All thresholds are stored in the cloud (`device_config`) and editable from the dashboard (for the demo we use 38 °C / 45 °C / 3 °C per min / 20 s). Levels rise immediately but fall only after the condition has been clear for a few seconds (no flicker).
 
 ## 2. System architecture
 
@@ -110,6 +110,7 @@ FireGuard/
 │       01_leds_buzzer_test  02_dht22_test  03_flame_test  04_ultrasonic_test
 │       05_pir_test  06_servo_test  07_wifi_cloud_test
 ├── supabase/migrations/             full cloud schema (tables, triggers, views, RLS)
+├── .github/workflows/keepalive.yml  pings the Supabase API every 2 days (free projects pause after 7 idle days)
 ├── web/index.html                   dashboard (live + demo mode)
 └── docs/
     ├── HARDWARE.md                  components, pin map, sensor justification, setup guide
