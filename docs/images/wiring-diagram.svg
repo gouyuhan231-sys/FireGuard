@@ -1,0 +1,293 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1310" width="1600" height="1310">
+<rect width="1600" height="1310" fill="#f6f4f0"/>
+<text x="40" y="50" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="750" fill="#1d1b18" text-anchor="start">FireGuard — wiring diagram (LoLin NodeMCU V3 / ESP8266)</text>
+<text x="40" y="78" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#6b665e" text-anchor="start">Board drawn component side up with USB at the top, like the real board. Only the coloured pins are used.</text>
+<path d="M 1080,66 L 1112,66" fill="none" stroke="#d2452f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1120" y="71" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1d1b18" text-anchor="start">5V (VU pin)</text>
+<path d="M 1250,66 L 1282,66" fill="none" stroke="#e08a00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1290" y="71" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1d1b18" text-anchor="start">3.3V (3V pin)</text>
+<path d="M 1420,66 L 1452,66" fill="none" stroke="#2b2b2b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1460" y="71" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1d1b18" text-anchor="start">GND (G pin)</text>
+<rect x="680" y="150" width="260" height="760" rx="14" fill="#1c1c1c" stroke="#000" stroke-width="2"/>
+<rect x="780" y="136" width="60" height="30" rx="4" fill="#b8b8b8" stroke="#888" stroke-width="1.5"/>
+<text x="810" y="186" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#ddd" text-anchor="middle">USB</text>
+<rect x="752" y="650" width="116" height="150" rx="6" fill="#9a9a9a" stroke="#777" stroke-width="1.5"/>
+<text x="810" y="730" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#222" text-anchor="middle">ESP8266</text>
+<text x="810" y="260" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="750" fill="#f2f2f2" text-anchor="middle">LoLin</text>
+<text x="810" y="284" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#cfcfcf" text-anchor="middle">NodeMCU V3</text>
+<rect x="706" y="176" width="34" height="24" rx="4" fill="#444" stroke="#222" stroke-width="1.5"/>
+<text x="723" y="216" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffd36b" text-anchor="middle">FLASH</text>
+<text x="723" y="230" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#ffd36b" text-anchor="middle">= silence</text>
+<rect x="880" y="176" width="34" height="24" rx="4" fill="#444" stroke="#222" stroke-width="1.5"/>
+<text x="897" y="216" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#ddd" text-anchor="middle">RST</text>
+<circle cx="698" cy="325" r="9" fill="#e08a00" stroke="#000" stroke-width="1.5"/>
+<text x="716" y="330" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="start">3V</text>
+<circle cx="698" cy="363" r="9" fill="#2b2b2b" stroke="#000" stroke-width="1.5"/>
+<text x="716" y="368" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="start">G</text>
+<circle cx="698" cy="401" r="9" fill="#555" stroke="#000" stroke-width="1.5"/>
+<text x="716" y="406" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#888" text-anchor="start">TX</text>
+<circle cx="698" cy="439" r="9" fill="#555" stroke="#000" stroke-width="1.5"/>
+<text x="716" y="444" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#888" text-anchor="start">RX</text>
+<circle cx="698" cy="477" r="9" fill="#c9a400" stroke="#000" stroke-width="1.5"/>
+<text x="716" y="482" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="start">D8</text>
+<circle cx="698" cy="515" r="9" fill="#5865f2" stroke="#000" stroke-width="1.5"/>
+<text x="716" y="520" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="start">D7</text>
+<circle cx="698" cy="553" r="9" fill="#b5338a" stroke="#000" stroke-width="1.5"/>
+<text x="716" y="558" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="start">D6</text>
+<circle cx="698" cy="591" r="9" fill="#0f9d9a" stroke="#000" stroke-width="1.5"/>
+<text x="716" y="596" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="start">D5</text>
+<circle cx="698" cy="629" r="9" fill="#555" stroke="#000" stroke-width="1.5"/>
+<text x="716" y="634" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#888" text-anchor="start">G</text>
+<circle cx="698" cy="667" r="9" fill="#555" stroke="#000" stroke-width="1.5"/>
+<text x="716" y="672" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#888" text-anchor="start">3V</text>
+<circle cx="698" cy="705" r="9" fill="#7a4fc4" stroke="#000" stroke-width="1.5"/>
+<text x="716" y="710" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="start">D4</text>
+<circle cx="698" cy="743" r="9" fill="#ffd36b" stroke="#000" stroke-width="1.5"/>
+<text x="716" y="748" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="start">D3</text>
+<circle cx="698" cy="781" r="9" fill="#d46a1a" stroke="#000" stroke-width="1.5"/>
+<text x="716" y="786" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="start">D2</text>
+<circle cx="698" cy="819" r="9" fill="#1f7fb8" stroke="#000" stroke-width="1.5"/>
+<text x="716" y="824" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="start">D1</text>
+<circle cx="698" cy="857" r="9" fill="#2f8f5b" stroke="#000" stroke-width="1.5"/>
+<text x="716" y="862" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="start">D0</text>
+<circle cx="922" cy="325" r="9" fill="#555" stroke="#000" stroke-width="1.5"/>
+<text x="904" y="330" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#888" text-anchor="end">VIN</text>
+<circle cx="922" cy="363" r="9" fill="#555" stroke="#000" stroke-width="1.5"/>
+<text x="904" y="368" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#888" text-anchor="end">G</text>
+<circle cx="922" cy="401" r="9" fill="#555" stroke="#000" stroke-width="1.5"/>
+<text x="904" y="406" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#888" text-anchor="end">RST</text>
+<circle cx="922" cy="439" r="9" fill="#555" stroke="#000" stroke-width="1.5"/>
+<text x="904" y="444" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#888" text-anchor="end">EN</text>
+<circle cx="922" cy="477" r="9" fill="#e08a00" stroke="#000" stroke-width="1.5"/>
+<text x="904" y="482" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="end">3V</text>
+<circle cx="922" cy="515" r="9" fill="#555" stroke="#000" stroke-width="1.5"/>
+<text x="904" y="520" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#888" text-anchor="end">G</text>
+<circle cx="922" cy="553" r="9" fill="#555" stroke="#000" stroke-width="1.5"/>
+<text x="904" y="558" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#888" text-anchor="end">SK</text>
+<circle cx="922" cy="591" r="9" fill="#555" stroke="#000" stroke-width="1.5"/>
+<text x="904" y="596" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#888" text-anchor="end">S0</text>
+<circle cx="922" cy="629" r="9" fill="#555" stroke="#000" stroke-width="1.5"/>
+<text x="904" y="634" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#888" text-anchor="end">SC</text>
+<circle cx="922" cy="667" r="9" fill="#555" stroke="#000" stroke-width="1.5"/>
+<text x="904" y="672" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#888" text-anchor="end">S1</text>
+<circle cx="922" cy="705" r="9" fill="#555" stroke="#000" stroke-width="1.5"/>
+<text x="904" y="710" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#888" text-anchor="end">S2</text>
+<circle cx="922" cy="743" r="9" fill="#555" stroke="#000" stroke-width="1.5"/>
+<text x="904" y="748" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#888" text-anchor="end">S3</text>
+<circle cx="922" cy="781" r="9" fill="#d2452f" stroke="#000" stroke-width="1.5"/>
+<text x="904" y="786" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="end">VU</text>
+<circle cx="922" cy="819" r="9" fill="#2b2b2b" stroke="#000" stroke-width="1.5"/>
+<text x="904" y="824" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="end">G</text>
+<circle cx="922" cy="857" r="9" fill="#8a5a2b" stroke="#000" stroke-width="1.5"/>
+<text x="904" y="862" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="end">A0</text>
+<path d="M 565,150 L 565,1262" fill="none" stroke="#d2452f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="565" y="1280" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="750" fill="#d2452f" text-anchor="middle">5V</text>
+<path d="M 595,150 L 595,1262" fill="none" stroke="#e08a00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="595" y="1280" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="750" fill="#e08a00" text-anchor="middle">3V</text>
+<path d="M 625,150 L 625,1262" fill="none" stroke="#2b2b2b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="625" y="1280" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="750" fill="#2b2b2b" text-anchor="middle">G</text>
+<text x="595" y="1297" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#6b665e" text-anchor="middle">breadboard power bus</text>
+<path d="M 689,325 L 595,325" fill="none" stroke="#e08a00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="595" cy="325" r="6" fill="#e08a00"/>
+<path d="M 689,363 L 625,363" fill="none" stroke="#2b2b2b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="625" cy="363" r="6" fill="#2b2b2b"/>
+<path d="M 931,781 L 958,781 L 958,100 L 565,100 L 565,150" fill="none" stroke="#d2452f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="760" y="94" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#d2452f" text-anchor="middle">VU → 5V bus</text>
+<rect x="40" y="108" width="470" height="112" rx="12" fill="#fff" stroke="#d9d3c8" stroke-width="1.5"/>
+<text x="58" y="136" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1d1b18" text-anchor="start">Green LED + 220Ω resistor</text>
+<text x="58" y="156" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#4d4943" text-anchor="start">D0 → 220Ω → long leg (+)  ·  short leg (−) → G</text>
+<circle cx="485" cy="132" r="11" fill="#46c27a" stroke="#333" stroke-width="1.2"/>
+<rect x="392" y="172" width="16" height="16" rx="3" fill="#e9e4da" stroke="#bdb5a7"/>
+<text x="384" y="185" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#1d1b18" text-anchor="end">long leg (+)</text>
+<rect x="392" y="198" width="16" height="16" rx="3" fill="#e9e4da" stroke="#bdb5a7"/>
+<text x="384" y="211" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#1d1b18" text-anchor="end">short leg (−)</text>
+<rect x="435" y="172" width="40" height="16" rx="5" fill="#ecd9b0" stroke="#9c7b3c" stroke-width="1.5"/>
+<text x="455" y="167" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#7a5a1c" text-anchor="middle">220Ω</text>
+<path d="M 408,180 L 435,180" fill="none" stroke="#2f8f5b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 475,180 L 530,180" fill="none" stroke="#2f8f5b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 530,180 L 655,180 L 655,857 L 689,857" fill="none" stroke="#2f8f5b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 408,206 L 625,206" fill="none" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="625" cy="206" r="5" fill="#2b2b2b"/>
+<rect x="40" y="234" width="470" height="112" rx="12" fill="#fff" stroke="#d9d3c8" stroke-width="1.5"/>
+<text x="58" y="262" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1d1b18" text-anchor="start">Yellow LED + 220Ω resistor</text>
+<text x="58" y="282" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#4d4943" text-anchor="start">D8 → 220Ω → long leg (+)  ·  short leg (−) → G</text>
+<circle cx="485" cy="258" r="11" fill="#f2c200" stroke="#333" stroke-width="1.2"/>
+<rect x="392" y="298" width="16" height="16" rx="3" fill="#e9e4da" stroke="#bdb5a7"/>
+<text x="384" y="311" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#1d1b18" text-anchor="end">long leg (+)</text>
+<rect x="392" y="324" width="16" height="16" rx="3" fill="#e9e4da" stroke="#bdb5a7"/>
+<text x="384" y="337" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#1d1b18" text-anchor="end">short leg (−)</text>
+<rect x="435" y="298" width="40" height="16" rx="5" fill="#ecd9b0" stroke="#9c7b3c" stroke-width="1.5"/>
+<text x="455" y="293" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#7a5a1c" text-anchor="middle">220Ω</text>
+<path d="M 408,306 L 435,306" fill="none" stroke="#c9a400" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 475,306 L 530,306" fill="none" stroke="#c9a400" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 530,306 L 650,306 L 650,477 L 689,477" fill="none" stroke="#c9a400" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 408,332 L 625,332" fill="none" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="625" cy="332" r="5" fill="#2b2b2b"/>
+<rect x="40" y="360" width="470" height="144" rx="12" fill="#fff" stroke="#d9d3c8" stroke-width="1.5"/>
+<text x="58" y="388" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1d1b18" text-anchor="start">Buzzer  MH-FMD (low-level trigger)</text>
+<text x="58" y="408" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#4d4943" text-anchor="start">VCC → 3V  ·  I/O → D4  ·  GND → G</text>
+<rect x="392" y="424" width="16" height="16" rx="3" fill="#e9e4da" stroke="#bdb5a7"/>
+<text x="384" y="437" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#1d1b18" text-anchor="end">VCC</text>
+<rect x="392" y="450" width="16" height="16" rx="3" fill="#e9e4da" stroke="#bdb5a7"/>
+<text x="384" y="463" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#1d1b18" text-anchor="end">I/O</text>
+<rect x="392" y="476" width="16" height="16" rx="3" fill="#e9e4da" stroke="#bdb5a7"/>
+<text x="384" y="489" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#1d1b18" text-anchor="end">GND</text>
+<path d="M 408,432 L 595,432" fill="none" stroke="#e08a00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="595" cy="432" r="5" fill="#e08a00"/>
+<path d="M 408,458 L 530,458" fill="none" stroke="#7a4fc4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 530,458 L 645,458 L 645,705 L 689,705" fill="none" stroke="#7a4fc4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 408,484 L 625,484" fill="none" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="625" cy="484" r="5" fill="#2b2b2b"/>
+<rect x="40" y="518" width="470" height="144" rx="12" fill="#fff" stroke="#d9d3c8" stroke-width="1.5"/>
+<text x="58" y="546" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1d1b18" text-anchor="start">DHT22  temperature / humidity</text>
+<text x="58" y="566" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#4d4943" text-anchor="start">+ → 3V  ·  out → D1  ·  − → G</text>
+<rect x="392" y="582" width="16" height="16" rx="3" fill="#e9e4da" stroke="#bdb5a7"/>
+<text x="384" y="595" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#1d1b18" text-anchor="end">+</text>
+<rect x="392" y="608" width="16" height="16" rx="3" fill="#e9e4da" stroke="#bdb5a7"/>
+<text x="384" y="621" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#1d1b18" text-anchor="end">out</text>
+<rect x="392" y="634" width="16" height="16" rx="3" fill="#e9e4da" stroke="#bdb5a7"/>
+<text x="384" y="647" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#1d1b18" text-anchor="end">−</text>
+<path d="M 408,590 L 595,590" fill="none" stroke="#e08a00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="595" cy="590" r="5" fill="#e08a00"/>
+<path d="M 408,616 L 530,616" fill="none" stroke="#1f7fb8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 530,616 L 640,616 L 640,819 L 689,819" fill="none" stroke="#1f7fb8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 408,642 L 625,642" fill="none" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="625" cy="642" r="5" fill="#2b2b2b"/>
+<rect x="40" y="676" width="470" height="144" rx="12" fill="#fff" stroke="#d9d3c8" stroke-width="1.5"/>
+<text x="58" y="704" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1d1b18" text-anchor="start">Servo SG90  (smoke vent flap)</text>
+<text x="58" y="724" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#4d4943" text-anchor="start">red → VU (5V)  ·  orange → D2  ·  brown → G</text>
+<rect x="392" y="740" width="16" height="16" rx="3" fill="#e9e4da" stroke="#bdb5a7"/>
+<text x="384" y="753" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#1d1b18" text-anchor="end">brown</text>
+<rect x="392" y="766" width="16" height="16" rx="3" fill="#e9e4da" stroke="#bdb5a7"/>
+<text x="384" y="779" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#1d1b18" text-anchor="end">red</text>
+<rect x="392" y="792" width="16" height="16" rx="3" fill="#e9e4da" stroke="#bdb5a7"/>
+<text x="384" y="805" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#1d1b18" text-anchor="end">orange</text>
+<path d="M 408,748 L 625,748" fill="none" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="625" cy="748" r="5" fill="#2b2b2b"/>
+<path d="M 408,774 L 565,774" fill="none" stroke="#d2452f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="565" cy="774" r="5" fill="#d2452f"/>
+<path d="M 408,800 L 530,800" fill="none" stroke="#d46a1a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 530,800 L 635,800 L 635,781 L 689,781" fill="none" stroke="#d46a1a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="834" width="470" height="268" rx="12" fill="#fff" stroke="#d9d3c8" stroke-width="1.5"/>
+<text x="58" y="862" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1d1b18" text-anchor="start">HC-SR04 ultrasonic  (escape route)</text>
+<text x="58" y="882" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#4d4943" text-anchor="start">VCC → VU (5V)  ·  Trig → D5  ·  Echo → divider → D6  ·  GND → G</text>
+<rect x="392" y="902" width="16" height="16" rx="3" fill="#e9e4da" stroke="#bdb5a7"/>
+<text x="384" y="915" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#1d1b18" text-anchor="end">VCC</text>
+<rect x="392" y="946" width="16" height="16" rx="3" fill="#e9e4da" stroke="#bdb5a7"/>
+<text x="384" y="959" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#1d1b18" text-anchor="end">Trig</text>
+<rect x="392" y="990" width="16" height="16" rx="3" fill="#e9e4da" stroke="#bdb5a7"/>
+<text x="384" y="1003" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#1d1b18" text-anchor="end">Echo</text>
+<rect x="392" y="1034" width="16" height="16" rx="3" fill="#e9e4da" stroke="#bdb5a7"/>
+<text x="384" y="1047" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#1d1b18" text-anchor="end">GND</text>
+<path d="M 408,910 L 565,910" fill="none" stroke="#d2452f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="565" cy="910" r="5" fill="#d2452f"/>
+<path d="M 408,954 L 530,954" fill="none" stroke="#0f9d9a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 530,954 L 650,954 L 650,591 L 689,591" fill="none" stroke="#0f9d9a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="425" y="990" width="40" height="16" rx="5" fill="#ecd9b0" stroke="#9c7b3c" stroke-width="1.5"/>
+<text x="445" y="985" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#7a5a1c" text-anchor="middle">1kΩ</text>
+<path d="M 408,998 L 425,998" fill="none" stroke="#b5338a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 465,998 L 530,998" fill="none" stroke="#b5338a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="490" cy="998" r="6" fill="#b5338a"/>
+<path d="M 490,998 L 490,1006" fill="none" stroke="#b5338a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="482" y="1006" width="16" height="28" rx="5" fill="#ecd9b0" stroke="#9c7b3c" stroke-width="1.5"/>
+<text x="504" y="1025" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#7a5a1c" text-anchor="start">2kΩ</text>
+<path d="M 490,1034 L 490,1042" fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="490" cy="1042" r="6" fill="#2b2b2b"/>
+<path d="M 530,998 L 644,998 L 644,553 L 689,553" fill="none" stroke="#b5338a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 408,1042 L 625,1042" fill="none" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="625" cy="1042" r="5" fill="#2b2b2b"/>
+<text x="58" y="1072" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#7a5a1c" text-anchor="start">Divider: Echo → 1kΩ → D6, and D6 → 2kΩ → G</text>
+<text x="58" y="1088" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b665e" text-anchor="start">(10kΩ + 20kΩ also works) — turns the 5V echo into ~3.3V</text>
+<rect x="40" y="1116" width="470" height="144" rx="12" fill="#fff" stroke="#d9d3c8" stroke-width="1.5"/>
+<text x="58" y="1144" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1d1b18" text-anchor="start">PIR motion sensor  (people nearby)</text>
+<text x="58" y="1164" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#4d4943" text-anchor="start">VCC → VU (5V)  ·  OUT → D7  ·  GND → G</text>
+<rect x="392" y="1180" width="16" height="16" rx="3" fill="#e9e4da" stroke="#bdb5a7"/>
+<text x="384" y="1193" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#1d1b18" text-anchor="end">VCC</text>
+<rect x="392" y="1206" width="16" height="16" rx="3" fill="#e9e4da" stroke="#bdb5a7"/>
+<text x="384" y="1219" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#1d1b18" text-anchor="end">OUT</text>
+<rect x="392" y="1232" width="16" height="16" rx="3" fill="#e9e4da" stroke="#bdb5a7"/>
+<text x="384" y="1245" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#1d1b18" text-anchor="end">GND</text>
+<path d="M 408,1188 L 565,1188" fill="none" stroke="#d2452f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="565" cy="1188" r="5" fill="#d2452f"/>
+<path d="M 408,1214 L 530,1214" fill="none" stroke="#5865f2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 530,1214 L 638,1214 L 638,515 L 689,515" fill="none" stroke="#5865f2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 408,1240 L 625,1240" fill="none" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="625" cy="1240" r="5" fill="#2b2b2b"/>
+<rect x="1010" y="640" width="560" height="150" rx="12" fill="#fff" stroke="#d9d3c8" stroke-width="1.5"/>
+<text x="1028" y="668" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1d1b18" text-anchor="start">Flame sensor (4-pin, AO / DO / GND / VCC)</text>
+<text x="1028" y="688" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#4d4943" text-anchor="start">VCC → 3V (NOT 5V)  ·  GND → G  ·  AO → A0  ·  DO: leave empty</text>
+<rect x="1042" y="712" width="16" height="16" rx="3" fill="#e9e4da" stroke="#bdb5a7"/>
+<text x="1066" y="725" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#1d1b18" text-anchor="start">VCC</text>
+<rect x="1042" y="738" width="16" height="16" rx="3" fill="#e9e4da" stroke="#bdb5a7"/>
+<text x="1066" y="751" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#1d1b18" text-anchor="start">GND</text>
+<rect x="1042" y="764" width="16" height="16" rx="3" fill="#e9e4da" stroke="#bdb5a7"/>
+<text x="1066" y="777" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#1d1b18" text-anchor="start">AO</text>
+<path d="M 1042,720 L 995,720 L 995,477 L 931,477" fill="none" stroke="#e08a00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1042,746 L 968,746 L 968,819 L 931,819" fill="none" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1042,772 L 984,772 L 984,857 L 931,857" fill="none" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1130" y="725" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b665e" text-anchor="start">(pin order on your module may differ —</text>
+<text x="1130" y="741" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b665e" text-anchor="start"> always match the printed labels)</text>
+<rect x="1010" y="110" width="560" height="500" rx="12" fill="#fff" stroke="#d9d3c8" stroke-width="1.5"/>
+<text x="1028" y="144" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="750" fill="#1d1b18" text-anchor="start">Before you plug in USB — checklist</text>
+<circle cx="1036" cy="180" r="5" fill="#2f8f5b"/>
+<text x="1052" y="185" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1d1b18" text-anchor="start">Wire everything with the USB cable unplugged.</text>
+<circle cx="1036" cy="214" r="5" fill="#2f8f5b"/>
+<text x="1052" y="219" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1d1b18" text-anchor="start">All GND wires join one GND bus (G pin).</text>
+<circle cx="1036" cy="248" r="5" fill="#2f8f5b"/>
+<text x="1052" y="253" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1d1b18" text-anchor="start">5V parts → VU: servo, HC-SR04, PIR.</text>
+<circle cx="1036" cy="282" r="5" fill="#2f8f5b"/>
+<text x="1052" y="287" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1d1b18" text-anchor="start">3.3V parts → 3V: DHT22, buzzer, flame sensor.</text>
+<circle cx="1036" cy="316" r="5" fill="#d2452f"/>
+<text x="1052" y="321" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="650" fill="#d2452f" text-anchor="start">Buzzer on 3V — on 5V it beeps nonstop.</text>
+<circle cx="1036" cy="350" r="5" fill="#d2452f"/>
+<text x="1052" y="355" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="650" fill="#d2452f" text-anchor="start">Flame sensor on 3V — keeps A0 below 3.3V.</text>
+<circle cx="1036" cy="384" r="5" fill="#d2452f"/>
+<text x="1052" y="389" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="650" fill="#d2452f" text-anchor="start">HC-SR04 Echo only through the 1k/2k divider.</text>
+<circle cx="1036" cy="418" r="5" fill="#d2452f"/>
+<text x="1052" y="423" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="650" fill="#d2452f" text-anchor="start">Every LED needs its 220Ω resistor.</text>
+<circle cx="1036" cy="452" r="5" fill="#2f8f5b"/>
+<text x="1052" y="457" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1d1b18" text-anchor="start">LED long leg (+) towards the D-pin side.</text>
+<circle cx="1036" cy="486" r="5" fill="#2f8f5b"/>
+<text x="1052" y="491" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1d1b18" text-anchor="start">D3 / D4 / D8 are boot pins — use them only as shown.</text>
+<circle cx="1036" cy="520" r="5" fill="#2f8f5b"/>
+<text x="1052" y="525" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1d1b18" text-anchor="start">Board resets when the servo moves? Use a</text>
+<text x="1052" y="559" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1d1b18" text-anchor="start">better USB cable or a 5V phone charger.</text>
+<rect x="1010" y="810" width="560" height="370" rx="12" fill="#fff" stroke="#d9d3c8" stroke-width="1.5"/>
+<text x="1028" y="842" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="750" fill="#1d1b18" text-anchor="start">Pin summary</text>
+<rect x="1028" y="858" width="40" height="20" rx="5" fill="#2f8f5b"/>
+<text x="1048" y="873" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="750" fill="#fff" text-anchor="middle">D0</text>
+<text x="1082" y="873" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1d1b18" text-anchor="start">Green LED (through 220Ω)</text>
+<rect x="1028" y="883" width="40" height="20" rx="5" fill="#1f7fb8"/>
+<text x="1048" y="898" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="750" fill="#fff" text-anchor="middle">D1</text>
+<text x="1082" y="898" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1d1b18" text-anchor="start">DHT22 out</text>
+<rect x="1028" y="908" width="40" height="20" rx="5" fill="#d46a1a"/>
+<text x="1048" y="923" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="750" fill="#fff" text-anchor="middle">D2</text>
+<text x="1082" y="923" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1d1b18" text-anchor="start">Servo signal (orange)</text>
+<rect x="1028" y="933" width="40" height="20" rx="5" fill="#ffd36b"/>
+<text x="1048" y="948" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="750" fill="#1d1b18" text-anchor="middle">D3</text>
+<text x="1082" y="948" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1d1b18" text-anchor="start">FLASH button — onboard, nothing to wire</text>
+<rect x="1028" y="958" width="40" height="20" rx="5" fill="#7a4fc4"/>
+<text x="1048" y="973" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="750" fill="#fff" text-anchor="middle">D4</text>
+<text x="1082" y="973" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1d1b18" text-anchor="start">Buzzer I/O</text>
+<rect x="1028" y="983" width="40" height="20" rx="5" fill="#0f9d9a"/>
+<text x="1048" y="998" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="750" fill="#fff" text-anchor="middle">D5</text>
+<text x="1082" y="998" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1d1b18" text-anchor="start">HC-SR04 Trig</text>
+<rect x="1028" y="1008" width="40" height="20" rx="5" fill="#b5338a"/>
+<text x="1048" y="1023" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="750" fill="#fff" text-anchor="middle">D6</text>
+<text x="1082" y="1023" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1d1b18" text-anchor="start">HC-SR04 Echo (through 1k/2k divider)</text>
+<rect x="1028" y="1033" width="40" height="20" rx="5" fill="#5865f2"/>
+<text x="1048" y="1048" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="750" fill="#fff" text-anchor="middle">D7</text>
+<text x="1082" y="1048" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1d1b18" text-anchor="start">PIR OUT</text>
+<rect x="1028" y="1058" width="40" height="20" rx="5" fill="#c9a400"/>
+<text x="1048" y="1073" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="750" fill="#fff" text-anchor="middle">D8</text>
+<text x="1082" y="1073" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1d1b18" text-anchor="start">Yellow LED (through 220Ω)</text>
+<rect x="1028" y="1083" width="40" height="20" rx="5" fill="#8a5a2b"/>
+<text x="1048" y="1098" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="750" fill="#fff" text-anchor="middle">A0</text>
+<text x="1082" y="1098" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1d1b18" text-anchor="start">Flame sensor AO</text>
+<rect x="1028" y="1108" width="40" height="20" rx="5" fill="#d2452f"/>
+<text x="1048" y="1123" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="750" fill="#fff" text-anchor="middle">VU</text>
+<text x="1082" y="1123" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1d1b18" text-anchor="start">5V supply: servo, HC-SR04, PIR</text>
+<rect x="1028" y="1133" width="40" height="20" rx="5" fill="#e08a00"/>
+<text x="1048" y="1148" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="750" fill="#fff" text-anchor="middle">3V</text>
+<text x="1082" y="1148" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1d1b18" text-anchor="start">3.3V supply: DHT22, buzzer, flame</text>
+</svg>

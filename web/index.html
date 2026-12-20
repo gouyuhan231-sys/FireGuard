@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FireGuard Dashboard</title>
+<meta name="description" content="Real-time IoT fire early-warning and escape-route monitor (CPC357, SDG 11)">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #f4f2ee; --card: #ffffff; --ink: #1d1b18; --muted: #6b665e; --line: #e3ded5;
+    --ok: #2f8f5b; --warn: #c98a12; --danger: #d2452f; --fire: #9f1d12;
+    --temp: #d2452f; --flame: #c98a12; --exit: #2f6fa3; --people: #6c4fb3;
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #151412; --card: #1f1d1a; --ink: #f1ede6; --muted: #a39d93; --line: #34302b;
+      --ok: #4cbb7f; --warn: #e5a93a; --danger: #ef6a52; --fire: #ff5a45;
+      --temp: #ef6a52; --flame: #e5a93a; --exit: #6aa9de; --people: #a98ef0;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 16px 40px; }
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  h1 { font-size: 22px; margin: 0; letter-spacing: -0.01em; }
+  h1 span { color: var(--danger); }
+  .sub { color: var(--muted); font-size: 13px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+          font-size: 12px; border: 1px solid var(--line); background: var(--card); color: var(--muted); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .dot.on { background: var(--ok); } .dot.off { background: var(--danger); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; min-width: 0; }
+  .card h2 { font-size: 15px; margin: 0 0 4px; }
+  .hint { font-size: 12px; color: var(--muted); margin: 0 0 10px; }
+  .grid { display: grid; gap: 14px; }
+  .top { grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .top { grid-template-columns: 1fr 1.6fr; } }
+  .risk { display: flex; flex-direction: column; justify-content: center; border-width: 2px; transition: background .3s, border-color .3s; }
+  .risk .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  .risk .level { font-size: 44px; font-weight: 750; line-height: 1.05; margin: 4px 0; }
+  .risk .why { font-size: 14px; color: var(--muted); }
+  .risk .both { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .risk[data-level="0"] { border-color: var(--ok); }     .risk[data-level="0"] .level { color: var(--ok); }
+  .risk[data-level="1"] { border-color: var(--warn); }   .risk[data-level="1"] .level { color: var(--warn); }
+  .risk[data-level="2"] { border-color: var(--danger); } .risk[data-level="2"] .level { color: var(--danger); }
+  .risk[data-level="3"] { border-color: var(--fire); animation: pulse 1s infinite; } .risk[data-level="3"] .level { color: var(--fire); }
+  .risk[data-level="-1"] .level { color: var(--muted); }
+  @keyframes pulse { 50% { background: color-mix(in srgb, var(--fire) 12%, var(--card)); } }
+  .people { display: none; margin-top: 10px; padding: 8px 10px; border-radius: 10px; font-weight: 650; font-size: 14px;
+            background: color-mix(in srgb, var(--people) 14%, var(--card)); color: var(--people); }
+  .people.show { display: block; }
+  .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  @media (min-width: 620px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .tile .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .tile .v { font-size: 26px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tile .u { font-size: 13px; color: var(--muted); font-weight: 500; }
+  .tile .note { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .bad { color: var(--danger); } .good { color: var(--ok); } .pp { color: var(--people); }
+  section { margin-top: 14px; }
+  .controls { grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .controls { grid-template-columns: 1fr 1.6fr; } }
+  button { font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line);
+           background: var(--card); color: var(--ink); cursor: pointer; }
+  button:hover { border-color: var(--muted); }
+  button[aria-pressed="true"] { background: var(--ink); color: var(--card); border-color: var(--ink); }
+  button.primary { background: var(--danger); border-color: var(--danger); color: #fff; font-weight: 650; }
+  button:disabled { opacity: .5; cursor: default; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .seg { display: inline-flex; gap: 6px; }
+  form.th { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  label.f { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+  input[type=number] { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); width: 100%; }
+  .msg { font-size: 12px; color: var(--muted); min-height: 1.2em; }
+  .charts { grid-template-columns: 1fr; }
+  @media (min-width: 980px) { .charts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .chartbox { position: relative; height: 220px; }
+  .rangebar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .tables { grid-template-columns: 1fr; }
+  @media (min-width: 980px) { .tables { grid-template-columns: 1.7fr 1fr; } }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; }
+  .tag { padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 650; color: #fff; }
+  .t0 { background: var(--ok); } .t1 { background: var(--warn); } .t2 { background: var(--danger); } .t3 { background: var(--fire); }
+  .log { max-height: 340px; overflow: auto; }
+  .empty { color: var(--muted); font-size: 13px; padding: 8px 0; }
+  .demo { border-style: dashed; }
+  footer { margin-top: 18px; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Fire<span>Guard</span> Dashboard</h1>
+      <div class="sub" id="where">Connecting…</div>
+    </div>
+    <div class="pills">
+      <span class="pill"><span class="dot" id="cloudDot"></span><span id="cloudLabel">Cloud</span></span>
+      <span class="pill"><span class="dot" id="devDot"></span><span id="devLabel">Device</span></span>
+    </div>
+  </header>
+
+  <!-- ===== live status ===== -->
+  <section class="grid top" style="margin-top:0">
+    <div class="card risk" id="riskCard" data-level="-1">
+      <div class="label">Risk level (cloud analysis)</div>
+      <div class="level" id="riskLevel">—</div>
+      <div class="why" id="riskWhy">Waiting for data…</div>
+      <div class="people" id="peopleBanner">People may still be in the corridor — prioritise rescue here.</div>
+      <div class="both" id="riskBoth"></div>
+    </div>
+    <div class="tiles">
+      <div class="card tile"><div class="k">Temperature</div><div class="v" id="tTemp">—</div><div class="note" id="tTempNote">—</div></div>
+      <div class="card tile"><div class="k">Humidity</div><div class="v" id="tHum">—</div><div class="note">DHT22</div></div>
+      <div class="card tile"><div class="k">Flame</div><div class="v" id="tFlame">—</div><div class="note" id="tFlameNote">IR flame sensor</div></div>
+      <div class="card tile"><div class="k">Escape route</div><div class="v" id="tExit">—</div><div class="note" id="tExitNote">—</div></div>
+      <div class="card tile"><div class="k">People nearby</div><div class="v" id="tPeople">—</div><div class="note" id="tPeopleNote">PIR sensor</div></div>
+      <div class="card tile"><div class="k">Smoke vent</div><div class="v" id="tVent">—</div><div class="note" id="tVentNote">—</div></div>
+    </div>
+  </section>
+
+  <!-- ===== remote control ===== -->
+  <section class="grid controls">
+    <div class="card">
+      <h2>Remote control</h2>
+      <p class="hint">Commands are stored in the cloud; the device picks them up within ~10 s.</p>
+      <div class="row" style="margin-bottom:12px">
+        <button class="primary" id="btnMute">Silence alarm 60 s</button>
+        <span class="msg" id="muteMsg"></span>
+      </div>
+      <div class="row">
+        <span class="sub">Smoke vent:</span>
+        <span class="seg" id="ventSeg">
+          <button data-vent="auto">Auto</button><button data-vent="open">Open</button><button data-vent="closed">Closed</button>
+        </span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Alarm thresholds</h2>
+      <p class="hint">Used by both the device and the cloud rule engine.</p>
+      <form class="th" id="thForm">
+        <label class="f">Warning temp (°C)<input type="number" step="0.5" name="temp_warn_c" required></label>
+        <label class="f">Danger temp (°C)<input type="number" step="0.5" name="temp_danger_c" required></label>
+        <label class="f">Rate-of-rise (°C/min)<input type="number" step="0.5" min="0.5" name="rise_warn_c_per_min" required></label>
+        <label class="f">Flame threshold (0–1023)<input type="number" min="1" max="1023" name="flame_threshold" required></label>
+        <label class="f">Exit blocked after (s)<input type="number" min="1" max="3600" name="exit_block_s" required></label>
+        <div class="row" style="align-self:end"><button type="submit">Save thresholds</button></div>
+      </form>
+      <div class="msg" id="thMsg"></div>
+    </div>
+  </section>
+
+  <!-- ===== demo scenarios (demo mode only) ===== -->
+  <section class="card demo" id="demoPanel" hidden>
+    <h2>Demo scenarios (simulated device)</h2>
+    <p class="hint">Shown only in demo mode (<code>?demo=1</code>). The live page reads the real device.</p>
+    <div class="row" id="scnBtns">
+      <button data-scn="normal" aria-pressed="true">Normal</button>
+      <button data-scn="heat">Hair dryer (heat)</button>
+      <button data-scn="flame">Lighter only</button>
+      <button data-scn="fire">Fire (flame + heat)</button>
+      <button data-scn="blocked">Exit blocked</button>
+      <button data-scn="people">Person walks by</button>
+    </div>
+  </section>
+
+  <!-- ===== history charts ===== -->
+  <section class="card">
+    <div class="rangebar">
+      <div><h2>History</h2><p class="hint" style="margin:0">Aggregated in the cloud (get_history), max ~300 points per chart.</p></div>
+      <div class="seg" id="rangeSeg">
+        <button data-min="10" aria-pressed="true">10 min</button><button data-min="60">1 h</button><button data-min="1440">24 h</button>
+      </div>
+    </div>
+    <div class="grid charts">
+      <div><div class="sub" style="margin-bottom:6px">Temperature (°C) — dashed: warning / danger</div><div class="chartbox"><canvas id="cTemp"></canvas></div></div>
+      <div><div class="sub" style="margin-bottom:6px">Flame level (0–1023) — dashed: threshold</div><div class="chartbox"><canvas id="cFlame"></canvas></div></div>
+      <div><div class="sub" style="margin-bottom:6px">Escape route distance (cm) — dashed: obstructed</div><div class="chartbox"><canvas id="cExit"></canvas></div></div>
+    </div>
+  </section>
+
+  <!-- ===== analytics ===== -->
+  <section class="grid tables">
+    <div class="card">
+      <h2>Hourly analytics</h2>
+      <p class="hint">Computed in the cloud (view v_hourly_stats), Malaysia time.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Hour</th><th>Avg °C</th><th>Max °C</th><th>Max rise</th><th>Flame %</th><th>Blocked %</th><th>Occupied %</th><th>Worst</th></tr></thead>
+        <tbody id="hourly"><tr><td colspan="8" class="empty">No data yet</td></tr></tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <h2>Alerts per day</h2>
+      <p class="hint">View v_daily_events.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Day</th><th>Warn</th><th>Danger</th><th>Fire</th><th>With people</th></tr></thead>
+        <tbody id="daily"><tr><td colspan="5" class="empty">No alerts yet</td></tr></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- ===== event log ===== -->
+  <section class="card log">
+    <h2>Event log</h2>
+    <p class="hint">Written by a database trigger whenever the cloud risk level changes. Pushed live.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Time</th><th>Level</th><th>Reason</th><th>°C</th><th>Flame</th><th>People</th><th></th></tr></thead>
+      <tbody id="events"><tr><td colspan="7" class="empty">No events yet</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <footer>FireGuard · CPC357 IoT Architecture &amp; Smart Applications · UN SDG 11 Sustainable Cities and Communities ·
+    NodeMCU ESP8266 → Supabase (PostgreSQL, REST, Realtime) → this dashboard</footer>
+</div>
+
+<script>
+/* =====================================================================
+ * Configuration
+ * ===================================================================== */
+const CONFIG = {
+  SUPABASE_URL: "https://rkfopixqpjhokrrgzyfr.supabase.co",
+  SUPABASE_KEY: "sb_publishable_U3Pa26H6gcx1FOAvO2rDYw_MwPUguAQ",  // publishable: safe in the browser, limited by RLS
+  DEVICE_ID: "fireguard-node-01",
+  EXIT_CLEAR_DIST_CM: 40,       // keep in sync with firmware config.h
+  PEOPLE_RECENT_S: 300,
+  ONLINE_S: 30,
+};
+const DEMO = new URLSearchParams(location.search).has("demo") || typeof supabase === "undefined";
+const LABELS = ["NORMAL", "WARNING", "DANGER", "FIRE"];
+
+/* =====================================================================
+ * Helpers
+ * ===================================================================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const fmtTime = d => new Date(d).toLocaleTimeString("en-GB", { timeZone: "Asia/Kuala_Lumpur", hour12: false });
+const fmtShort = d => new Date(d).toLocaleTimeString("en-GB", { timeZone: "Asia/Kuala_Lumpur", hour: "2-digit", minute: "2-digit" });
+const num = (v, d = 1) => (v === null || v === undefined || Number.isNaN(v)) ? "—" : Number(v).toFixed(d);
+function ago(s) { if (s < 60) return `${s}s ago`; if (s < 3600) return `${Math.floor(s / 60)} min ago`; return `${Math.floor(s / 3600)} h ago`; }
+
+/* =====================================================================
+ * Data source 1: Supabase (live)
+ * ===================================================================== */
+function makeSupabaseSource() {
+  const sb = supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
+  const dev = CONFIG.DEVICE_ID;
+  const must = ({ data, error }) => { if (error) throw new Error(error.message); return data; };
+  return {
+    name: "Live cloud data",
+    async config()   { return must(await sb.from("device_config").select("*").eq("device_id", dev).single()); },
+    async latest()   { return must(await sb.from("v_latest").select("*").eq("device_id", dev).maybeSingle()); },
+    async history(m) { return must(await sb.rpc("get_history", { p_device_id: dev, p_minutes: m })); },
+    async events()   { return must(await sb.from("events").select("*").eq("device_id", dev).order("created_at", { ascending: false }).limit(50)); },
+    async hourly()   { return must(await sb.from("v_hourly_stats").select("*").eq("device_id", dev).order("hour_myt", { ascending: false }).limit(12)); },
+    async daily()    { return must(await sb.from("v_daily_events").select("*").eq("device_id", dev).order("day_myt", { ascending: false }).limit(7)); },
+    async updateConfig(patch) { return must(await sb.from("device_config").update(patch).eq("device_id", dev).select().single()); },
+    async ack(id)    { return must(await sb.from("events").update({ acknowledged: true }).eq("id", id).select().single()); },
+    subscribe(h) {
+      return sb.channel("fireguard-live")
+        .on("postgres_changes", { event: "INSERT", schema: "public", table: "readings", filter: `device_id=eq.${dev}` }, p => h.reading(p.new))
+        .on("postgres_changes", { event: "*", schema: "public", table: "events", filter: `device_id=eq.${dev}` }, () => h.events())
+        .on("postgres_changes", { event: "UPDATE", schema: "public", table: "device_config", filter: `device_id=eq.${dev}` }, p => h.config(p.new))
+        .subscribe(status => h.status(status));
+    },
+  };
+}
+
+/* =====================================================================
+ * Data source 2: simulated device + cloud rules (demo / offline testing)
+ * ===================================================================== */
+function makeMockSource() {
+  const cfg = { device_id: CONFIG.DEVICE_ID, location: "Block A, Level 3 corridor (prototype)", temp_warn_c: 40, temp_danger_c: 55,
+                rise_warn_c_per_min: 5, flame_threshold: 300, exit_block_s: 10, vent_mode: "auto", mute_until: null };
+  const readings = [], events = [];
+  let scn = "normal", temp = 29.5, hum = 68, flame = 15, dist = 160, blockedSince = null, lastMotion = null, nextId = 1, evId = 1;
+  const handlers = [];
+  function target() {
+    switch (scn) {
+      case "heat":    return { temp: 49, flame: 15,  dist: 160 };
+      case "flame":   return { temp: 31, flame: 720, dist: 160 };
+      case "fire":    return { temp: 58, flame: 760, dist: 160 };
+      case "blocked": return { temp: 30, flame: 15,  dist: 22 };
+      default:        return { temp: 29.5, flame: 15, dist: 160 };
+    }
+  }
+  function step(ts) {
+    const g = target();
+    temp += (g.temp - temp) * 0.12 + (Math.random() - 0.5) * 0.15;
+    hum  += ((scn === "heat" || scn === "fire" ? 45 : 68) - hum) * 0.08 + (Math.random() - 0.5) * 0.4;
+    flame += (g.flame - flame) * 0.5 + (Math.random() - 0.5) * 12; flame = Math.max(0, Math.min(1023, flame));
+    dist = g.dist + (Math.random() - 0.5) * 2;
+    const motion = scn === "people" || (scn === "fire" && Math.random() < 0.3);
+    if (motion) lastMotion = ts;
+    const obstructed = dist < CONFIG.EXIT_CLEAR_DIST_CM;
+    if (obstructed) blockedSince ??= ts; else blockedSince = null;
+    const blocked = obstructed && ts - blockedSince >= cfg.exit_block_s * 1000;
+    const prev = [...readings].reverse().find(r => ts - new Date(r.created_at) >= 45000 && ts - new Date(r.created_at) <= 180000);
+    const rise = prev ? (temp - prev.temp_c) / ((ts - new Date(prev.created_at)) / 60000) : null;
+    const heatDanger = temp >= cfg.temp_danger_c;
+    const heatWarn = heatDanger || temp >= cfg.temp_warn_c || (rise ?? 0) >= cfg.rise_warn_c_per_min;
+    const hasFlame = flame >= cfg.flame_threshold;
+    const raw = hasFlame && heatWarn ? 3 : (hasFlame || heatDanger) ? 2 : (heatWarn || blocked) ? 1 : 0;
+    const last2 = readings.slice(-2).map(r => r.cloud_level_raw);
+    const level = Math.max(raw, ...(last2.length ? last2 : [raw]));
+    const reasons = [];
+    if (hasFlame) reasons.push("flame detected");
+    if (heatDanger) reasons.push("very high temperature"); else if (temp >= cfg.temp_warn_c) reasons.push("high temperature");
+    if ((rise ?? 0) >= cfg.rise_warn_c_per_min) reasons.push("temperature rising fast");
+    if (blocked) reasons.push("escape route blocked");
+    const lastMotionS = lastMotion === null ? -1 : Math.round((ts - lastMotion) / 1000);
+    const r = { id: nextId++, device_id: cfg.device_id, created_at: new Date(ts).toISOString(), uptime_s: 0,
+      temp_c: +temp.toFixed(1), humidity: +hum.toFixed(1), temp_rise: rise, flame_level: Math.round(flame), flame: hasFlame,
+      exit_dist_cm: +dist.toFixed(1), exit_blocked: blocked, motion, last_motion_s: lastMotionS, risk_level: level,
+      vent_open: cfg.vent_mode === "open" || (cfg.vent_mode === "auto" && level >= 2),
+      alarm_muted: !!(cfg.mute_until && new Date(cfg.mute_until) > ts), rssi: -58,
+      cloud_temp_rise: rise === null ? null : +rise.toFixed(2), cloud_level_raw: raw, cloud_level: level,
+      cloud_reason: reasons.join(", ") || null };
+    const prevLevel = readings.length ? readings[readings.length - 1].cloud_level : null;
+    readings.push(r); if (readings.length > 20000) readings.shift();
+    if (prevLevel !== level && !(prevLevel === null && level === 0)) {
+      events.unshift({ id: evId++, device_id: cfg.device_id, created_at: r.created_at, from_level: prevLevel, to_level: level,
+        label: LABELS[level], reason: r.cloud_reason || "all sensors back to normal", temp_c: r.temp_c, flame_level: r.flame_level,
+        exit_blocked: blocked, people_nearby: motion || (lastMotionS >= 0 && lastMotionS <= 300), acknowledged: false });
+      return { r, ev: true };
+    }
+    return { r, ev: false };
+  }
+  // pre-fill 24 h of calm history (one reading per minute) with a past heat episode
+  (function seed() {
+    const end = Date.now();
+    for (let ts = end - 24 * 3600e3; ts < end - 15 * 60e3; ts += 60e3) {
+      scn = (ts > end - 7 * 3600e3 && ts < end - 7 * 3600e3 + 6 * 60e3) ? "heat" : "normal";
+      step(ts);
+    }
+    scn = "normal";
+    for (let ts = end - 15 * 60e3; ts < end; ts += 5e3) step(ts);
+  })();
+  setInterval(() => { const { r, ev } = step(Date.now()); handlers.forEach(h => { h.reading(r); if (ev) h.events(); }); }, 2000);
+
+  const latestRow = () => { const r = readings[readings.length - 1]; const age = Math.round((Date.now() - new Date(r.created_at)) / 1000);
+    return { ...r, cloud_label: LABELS[r.cloud_level], online: age < CONFIG.ONLINE_S, age_s: age }; };
+  return {
+    name: "Demo (simulated)",
+    setScenario(s) { scn = s; },
+    async config() { return { ...cfg }; },
+    async latest() { return latestRow(); },
+    async history(m) {
+      const from = Date.now() - m * 60e3, bucket = Math.max(5, (m * 60) / 300) * 1000, out = new Map();
+      for (const r of readings) { const t = +new Date(r.created_at); if (t < from) continue;
+        const k = Math.floor(t / bucket) * bucket; const a = out.get(k) || { t: new Date(k).toISOString(), n: 0, temp_c: 0, flame_level: 0, exit_dist_cm: Infinity, cloud_level: 0 };
+        a.n++; a.temp_c += r.temp_c; a.flame_level = Math.max(a.flame_level, r.flame_level); a.exit_dist_cm = Math.min(a.exit_dist_cm, r.exit_dist_cm);
+        a.cloud_level = Math.max(a.cloud_level, r.cloud_level); out.set(k, a); }
+      return [...out.values()].map(a => ({ ...a, temp_c: a.temp_c / a.n }));
+    },
+    async events() { return events.slice(0, 50); },
+    async hourly() {
+      const by = new Map();
+      for (const r of readings) { const d = new Date(r.created_at); d.setMinutes(0, 0, 0); const k = +d;
+        const a = by.get(k) || { hour_myt: d.toISOString(), n: 0, s: 0, max: -99, rise: null, fl: 0, bl: 0, mo: 0, lv: 0 };
+        a.n++; a.s += r.temp_c; a.max = Math.max(a.max, r.temp_c); if (r.cloud_temp_rise !== null) a.rise = Math.max(a.rise ?? -99, r.cloud_temp_rise);
+        a.fl += r.flame; a.bl += r.exit_blocked; a.mo += r.motion; a.lv = Math.max(a.lv, r.cloud_level); by.set(k, a); }
+      return [...by.values()].sort((x, y) => y.hour_myt.localeCompare(x.hour_myt)).slice(0, 12).map(a => ({
+        hour_myt: a.hour_myt, avg_temp_c: a.s / a.n, max_temp_c: a.max, max_rise_c_per_min: a.rise,
+        flame_pct: 100 * a.fl / a.n, exit_blocked_pct: 100 * a.bl / a.n, occupancy_pct: 100 * a.mo / a.n, max_level: a.lv, _local: true }));
+    },
+    async daily() {
+      const by = new Map();
+      for (const e of events) { const k = new Date(e.created_at).toLocaleDateString("en-CA", { timeZone: "Asia/Kuala_Lumpur" });
+        const a = by.get(k) || { day_myt: k, warnings: 0, dangers: 0, fires: 0, alerts_with_people: 0 };
+        if (e.to_level === 1) a.warnings++; if (e.to_level === 2) a.dangers++; if (e.to_level === 3) a.fires++;
+        if (e.to_level >= 1 && e.people_nearby) a.alerts_with_people++; by.set(k, a); }
+      return [...by.values()];
+    },
+    async updateConfig(p) { Object.assign(cfg, p); handlers.forEach(h => h.config({ ...cfg })); return { ...cfg }; },
+    async ack(id) { const e = events.find(x => x.id === id); if (e) e.acknowledged = true; return e; },
+    subscribe(h) { handlers.push(h); setTimeout(() => h.status("SUBSCRIBED"), 50); },
+  };
+}
+
+const src = DEMO ? makeMockSource() : makeSupabaseSource();
+
+/* =====================================================================
+ * Rendering
+ * ===================================================================== */
+let cfg = null, latest = null, rangeMin = 10, realtimeOk = false, lastError = "", lastOkAt = 0;
+
+function renderStatus() {
+  const r = latest;
+  if (!r) return;
+  const age = Math.max(0, Math.round((Date.now() - new Date(r.created_at)) / 1000));
+  const online = age < CONFIG.ONLINE_S;
+  $("devDot").className = "dot " + (online ? "on" : "off");
+  $("devLabel").textContent = online ? `Device online · ${ago(age)}` : `Device offline · last data ${ago(age)}`;
+
+  const lvl = r.cloud_level ?? -1;
+  const card = $("riskCard");
+  card.dataset.level = online ? lvl : -1;
+  $("riskLevel").textContent = online ? (LABELS[lvl] ?? "—") : "OFFLINE";
+  $("riskWhy").textContent = !online ? "No data from the device in the last 30 s — showing the last known values."
+    : (r.cloud_reason ? r.cloud_reason[0].toUpperCase() + r.cloud_reason.slice(1) : "All sensors normal.");
+  $("riskBoth").textContent = `Device decision: ${LABELS[r.risk_level] ?? "—"} · Cloud decision: ${LABELS[lvl] ?? "—"}`
+    + (r.alarm_muted ? " · alarm silenced" : "");
+
+  const peopleRecent = r.motion || (r.last_motion_s >= 0 && r.last_motion_s <= CONFIG.PEOPLE_RECENT_S);
+  $("peopleBanner").classList.toggle("show", online && lvl >= 2 && peopleRecent);
+
+  // tiles
+  $("tTemp").innerHTML = `${num(r.temp_c)}<span class="u"> °C</span>`;
+  const rise = r.cloud_temp_rise ?? r.temp_rise;
+  $("tTempNote").textContent = rise === null || rise === undefined ? "rate-of-rise: collecting…"
+    : Math.abs(rise) < 0.3 ? "steady" : rise > 0 ? `rising ${num(rise, 1)} °C/min` : `falling ${num(-rise, 1)} °C/min`;
+  $("tTemp").className = "v" + (cfg && r.temp_c >= cfg.temp_warn_c ? " bad" : "");
+  $("tHum").innerHTML = `${num(r.humidity, 0)}<span class="u"> %</span>`;
+  const fl = cfg ? r.flame_level >= cfg.flame_threshold : r.flame;
+  $("tFlame").textContent = fl ? "DETECTED" : "None";
+  $("tFlame").className = "v " + (fl ? "bad" : "good");
+  $("tFlameNote").textContent = `level ${r.flame_level ?? "—"} / threshold ${cfg?.flame_threshold ?? "—"}`;
+  $("tExit").textContent = r.exit_blocked ? "BLOCKED" : "Clear";
+  $("tExit").className = "v " + (r.exit_blocked ? "bad" : "good");
+  $("tExitNote").textContent = r.exit_dist_cm === null || r.exit_dist_cm === undefined || r.exit_dist_cm < 0
+    ? "no object in range" : `nearest object ${num(r.exit_dist_cm, 0)} cm`;
+  $("tPeople").textContent = r.motion ? "Motion now" : peopleRecent ? "Recently" : "None";
+  $("tPeople").className = "v " + (r.motion || peopleRecent ? "pp" : "");
+  $("tPeopleNote").textContent = r.last_motion_s >= 0 ? `last movement ${ago(r.last_motion_s)}` : "no movement seen yet";
+  $("tVent").textContent = r.vent_open ? "OPEN" : "Closed";
+  $("tVent").className = "v" + (r.vent_open ? " bad" : "");
+  $("tVentNote").textContent = `mode: ${cfg?.vent_mode ?? "auto"}`;
+}
+
+function renderConfig() {
+  if (!cfg) return;
+  $("where").textContent = `${cfg.device_id} · ${cfg.location}`;
+  document.querySelectorAll("#ventSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.vent === cfg.vent_mode));
+  const f = $("thForm");
+  for (const k of ["temp_warn_c", "temp_danger_c", "rise_warn_c_per_min", "flame_threshold", "exit_block_s"]) {
+    if (document.activeElement !== f.elements[k]) f.elements[k].value = cfg[k];
+  }
+  const muteLeft = cfg.mute_until ? Math.round((new Date(cfg.mute_until) - Date.now()) / 1000) : 0;
+  $("muteMsg").textContent = muteLeft > 0 ? `Silenced for ${muteLeft} s more` : "";
+}
+
+// cloud pill: only "connected" after a request actually succeeded
+function renderCloud() {
+  const recentOk = lastOkAt && Date.now() - lastOkAt < 20000;
+  if (lastError) { $("cloudDot").className = "dot off"; $("cloudLabel").textContent = "Cloud error: " + lastError; }
+  else if (recentOk) { $("cloudDot").className = "dot on"; $("cloudLabel").textContent = src.name + (realtimeOk ? " · realtime" : " · polling"); }
+  else { $("cloudDot").className = "dot"; $("cloudLabel").textContent = "Connecting to cloud…"; }
+}
+
+/* ---------------- charts ---------------- */
+const HAS_CHARTS = typeof Chart !== "undefined";
+function lineOpts(yTitle, yMax) {
+  return { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false },
+    plugins: { legend: { display: false } },
+    scales: { x: { ticks: { color: css("--muted"), maxTicksLimit: 6, maxRotation: 0 }, grid: { display: false } },
+              y: { beginAtZero: yTitle !== "°C", suggestedMax: yMax, title: { display: true, text: yTitle, color: css("--muted") },
+                   ticks: { color: css("--muted") }, grid: { color: css("--line") } } } };
+}
+function mkChart(id, color, yTitle, refs, yMax) {
+  if (!HAS_CHARTS) return null;
+  return new Chart($(id), { type: "line", data: { labels: [], datasets: [
+    { data: [], borderColor: color, backgroundColor: color + "22", fill: true, pointRadius: 0, borderWidth: 2, tension: .25, spanGaps: true },
+    ...refs.map(c => ({ data: [], borderColor: c, borderDash: [6, 4], pointRadius: 0, borderWidth: 1.5, fill: false })) ] },
+    options: lineOpts(yTitle, yMax) });
+}
+const charts = {
+  temp:  mkChart("cTemp", css("--temp"), "°C", [css("--warn"), css("--danger")]),
+  flame: mkChart("cFlame", css("--flame"), "level", [css("--danger")], 1023),
+  exit:  mkChart("cExit", css("--exit"), "cm", [css("--danger")]),
+};
+if (!HAS_CHARTS) document.querySelectorAll(".chartbox").forEach(b => b.innerHTML = '<p class="hint">Chart library could not be loaded.</p>');
+
+async function refreshHistory() {
+  if (!HAS_CHARTS) return;
+  const rows = await src.history(rangeMin);
+  const labels = rows.map(r => rangeMin > 60 ? fmtShort(r.t) : fmtTime(r.t));
+  const flat = v => rows.map(() => v);
+  const set = (c, main, refs) => { c.data.labels = labels; c.data.datasets[0].data = main; refs.forEach((v, i) => c.data.datasets[i + 1].data = flat(v)); c.update(); };
+  set(charts.temp, rows.map(r => r.temp_c), [cfg?.temp_warn_c, cfg?.temp_danger_c]);
+  set(charts.flame, rows.map(r => r.flame_level), [cfg?.flame_threshold]);
+  set(charts.exit, rows.map(r => (r.exit_dist_cm === null || r.exit_dist_cm === Infinity) ? null : r.exit_dist_cm), [CONFIG.EXIT_CLEAR_DIST_CM]);
+}
+
+/* ---------------- tables ---------------- */
+async function refreshEvents() {
+  const rows = await src.events();
+  $("events").innerHTML = rows.length ? rows.map(e => `<tr>
+      <td>${fmtTime(e.created_at)}</td>
+      <td><span class="tag t${e.to_level}">${esc(e.label)}</span></td>
+      <td>${esc(e.reason)}</td><td>${num(e.temp_c)}</td><td>${e.flame_level ?? "—"}</td>
+      <td>${e.people_nearby ? '<span class="pp">Yes</span>' : "No"}</td>
+      <td>${e.to_level === 0 ? "" : e.acknowledged ? '<span class="sub">acknowledged</span>' : `<button data-ack="${e.id}">Acknowledge</button>`}</td>
+    </tr>`).join("") : '<tr><td colspan="7" class="empty">No events yet</td></tr>';
+  const daily = await src.daily();
+  $("daily").innerHTML = daily.length ? daily.map(d => `<tr><td>${esc(d.day_myt)}</td><td>${d.warnings}</td><td>${d.dangers}</td><td>${d.fires}</td><td>${d.alerts_with_people}</td></tr>`).join("")
+    : '<tr><td colspan="5" class="empty">No alerts yet</td></tr>';
+}
+async function refreshHourly() {
+  const rows = await src.hourly();
+  const hourLabel = h => h._local ? fmtShort(h.hour_myt) : String(h.hour_myt).slice(11, 16);
+  $("hourly").innerHTML = rows.length ? rows.map(h => `<tr>
+      <td>${hourLabel(h)}</td><td>${num(h.avg_temp_c)}</td><td>${num(h.max_temp_c)}</td><td>${num(h.max_rise_c_per_min, 1)}</td>
+      <td>${num(h.flame_pct, 0)}</td><td>${num(h.exit_blocked_pct, 0)}</td><td>${num(h.occupancy_pct, 0)}</td>
+      <td><span class="tag t${h.max_level ?? 0}">${LABELS[h.max_level ?? 0]}</span></td></tr>`).join("")
+    : '<tr><td colspan="8" class="empty">No data yet</td></tr>';
+}
+
+/* =====================================================================
+ * Wiring it together
+ * ===================================================================== */
+async function safe(fn) {
+  try { await fn(); lastError = ""; lastOkAt = Date.now(); }
+  catch (e) { lastError = e.message || String(e); console.error(e); }
+  renderCloud();
+}
+
+async function loadAll() {
+  await safe(async () => { cfg = await src.config(); renderConfig(); });
+  await safe(async () => { latest = await src.latest(); renderStatus(); });
+  await safe(refreshHistory);
+  await safe(refreshEvents);
+  await safe(refreshHourly);
+}
+
+src.subscribe({
+  reading: r => { latest = { ...latest, ...r }; lastOkAt = Date.now(); lastError = ""; renderStatus(); renderCloud(); },
+  events:  () => safe(refreshEvents),
+  config:  c => { cfg = { ...cfg, ...c }; renderConfig(); renderStatus(); },
+  status:  s => { realtimeOk = s === "SUBSCRIBED"; renderCloud(); },
+});
+
+// timers: status clock every 1 s; polling fallback every 5 s; charts every 10 s; analytics every 60 s
+setInterval(() => { renderStatus(); renderConfig(); renderCloud(); }, 1000);
+setInterval(() => { if (!realtimeOk) safe(async () => { latest = await src.latest(); renderStatus(); }); }, 5000);
+setInterval(() => safe(refreshHistory), 10000);
+setInterval(() => safe(async () => { await refreshHourly(); if (!realtimeOk) await refreshEvents(); }), 60000);
+
+/* ---------------- controls ---------------- */
+$("btnMute").onclick = () => safe(async () => {
+  cfg = await src.updateConfig({ mute_until: new Date(Date.now() + 60e3).toISOString() });
+  renderConfig();
+});
+document.querySelectorAll("#ventSeg button").forEach(b => b.onclick = () => safe(async () => {
+  cfg = await src.updateConfig({ vent_mode: b.dataset.vent }); renderConfig(); renderStatus();
+}));
+$("thForm").onsubmit = ev => {
+  ev.preventDefault();
+  const f = ev.target, v = k => Number(f.elements[k].value);
+  const patch = { temp_warn_c: v("temp_warn_c"), temp_danger_c: v("temp_danger_c"), rise_warn_c_per_min: v("rise_warn_c_per_min"),
+                  flame_threshold: v("flame_threshold"), exit_block_s: v("exit_block_s") };
+  if (patch.temp_warn_c >= patch.temp_danger_c) { $("thMsg").textContent = "Warning temperature must be below danger temperature."; return; }
+  safe(async () => { cfg = await src.updateConfig(patch); renderConfig(); $("thMsg").textContent = "Saved. The device applies new thresholds within ~10 s."; await refreshHistory(); });
+};
+$("events").onclick = ev => {
+  const id = ev.target.dataset?.ack;
+  if (id) safe(async () => { await src.ack(Number(id)); await refreshEvents(); });
+};
+document.querySelectorAll("#rangeSeg button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#rangeSeg button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  rangeMin = Number(b.dataset.min); safe(refreshHistory);
+});
+if (DEMO) {
+  $("demoPanel").hidden = false;
+  document.querySelectorAll("#scnBtns button").forEach(b => b.onclick = () => {
+    document.querySelectorAll("#scnBtns button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    src.setScenario(b.dataset.scn);
+  });
+}
+
+loadAll();
+</script>
+</body>
+</html>
