@@ -20,7 +20,7 @@
 //                      0 = IR obstacle module (3.3 V, no resistors needed)
 #define EXIT_SENSOR_ULTRASONIC  1
 
-// 1 = green + yellow LEDs connected (each with a 220-330 ohm resistor), 0 = no LEDs
+// 1 = green + yellow LEDs connected (each through two ~2.5 kOhm resistors in parallel), 0 = no LEDs
 #define USE_EXTERNAL_LEDS       1
 
 // Buzzer module "MH-FMD, low level trigger":

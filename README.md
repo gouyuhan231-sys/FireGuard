@@ -166,16 +166,15 @@ Follow **[docs/HARDWARE.md](docs/HARDWARE.md)** and the wiring diagram. Test eac
 | Action | Expected result |
 |---|---|
 | Hair dryer on the DHT22 for ~30 s | WARNING ("temperature rising fast"), chirps, event logged |
-| Lighter 20–40 cm in front of the flame sensor | DANGER, beeping, vent opens |
-| Lighter + hair dryer together | FIRE, siren, "people nearby" banner if the PIR saw someone |
-| Box in front of the ultrasonic sensor for 10 s | WARNING "escape route blocked" |
+| Infrared remote control pressed 10–30 cm in front of the flame sensor (safe stand-in for a flame) | DANGER, beeping, vent opens |
+| Box in front of the ultrasonic sensor for longer than the exit-blocked delay (default 10 s) | WARNING "escape route blocked" |
 | Press FLASH on the board / "Silence alarm" on the dashboard | Buzzer stops for 60 s, level and logging continue |
 | Dashboard vent Open / Closed / Auto | Servo moves within ~10 s |
 
 ## 7. Team
 
-| Name | Matric No. | Role |
+| Name | Matric No. | Contributions |
 |---|---|---|
-| | | |
-| | | |
-| | | |
+| Gou Yuhan | 165325 | Project lead; hardware assembly and wiring; ESP8266 firmware; system integration |
+| Wang Honghao | 165465 | Cloud backend (database schema, triggers, access control); dashboard development and deployment |
+| Ren Shuobing | 165387 | Test planning and data analysis; SDG 11 analysis; technical report and demonstration video |

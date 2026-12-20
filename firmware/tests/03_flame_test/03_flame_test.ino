@@ -8,6 +8,8 @@
  * flame_level = 1023 - raw, so bigger = stronger flame.
  * Expect: no flame -> small flame_level (roughly 0-100)
  *         lighter flame 20-50 cm in front -> flame_level jumps up (hundreds)
+ *         (safe indoor stand-in: press any button of an IR TV/AC remote
+ *          10-30 cm in front; we measured 349-813)
  * Pick a flame_threshold between the two (default 300); you can change it
  * later from the dashboard without re-uploading.
  * Safety: keep the lighter short, away from paper, cloth and wires.
